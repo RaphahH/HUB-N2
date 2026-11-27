@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -38,6 +38,22 @@
   --glow:1; --grid:rgba(130,150,255,.07);
   --halo1:rgba(155,107,255,.22); --halo2:rgba(34,228,255,.13);
 }
+/* tema padrão: escuro azulado com bordas neon */
+:root[data-theme="dark"]{
+  --bg:#040a1c; --bg2:#08132e; --surface:rgba(5,12,34,.82); --hover:rgba(60,160,255,.07);
+  --line:rgba(70,170,255,.26); --ink2:#a6b8e0; --ink3:#6f86b8;
+  --grid:rgba(70,150,255,.08); --halo1:rgba(40,110,255,.28); --halo2:rgba(34,228,255,.16);
+  --neon:#2fb8ff;
+}
+:root[data-theme="dark"] .feed{border-color:color-mix(in srgb,var(--neon) 60%,transparent);box-shadow:0 0 22px -8px var(--neon)}
+:root[data-theme="dark"] .fhead{border-bottom-color:color-mix(in srgb,var(--neon) 55%,transparent);box-shadow:0 6px 18px -12px var(--neon)}
+:root[data-theme="dark"] .box,
+:root[data-theme="dark"] .search label,
+:root[data-theme="dark"] dialog{border-color:color-mix(in srgb,var(--neon) 60%,transparent);box-shadow:0 0 16px -5px var(--neon),inset 0 0 14px -10px var(--neon)}
+:root[data-theme="dark"] .media{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 14px -6px var(--c);transition:box-shadow .25s,border-color .25s}
+:root[data-theme="dark"] .post:hover .media{border-color:var(--c);box-shadow:0 0 22px -4px var(--c)}
+:root[data-theme="dark"] .quick button{border-color:color-mix(in srgb,var(--c) 50%,transparent);box-shadow:0 0 8px -3px var(--c)}
+:root[data-theme="dark"] .tabbar{border-top-color:color-mix(in srgb,var(--neon) 55%,transparent);box-shadow:0 -6px 18px -12px var(--neon)}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -614,7 +630,7 @@ function renderAll(){
 }
 
 /* ================= TEMA ================= */
-const THEMES=["auto","dark","light"]; let theme=load(K.theme,"auto"); if(!THEMES.includes(theme)) theme="auto";
+const THEMES=["auto","dark","light"]; let theme=load(K.theme,"dark"); if(!THEMES.includes(theme)) theme="auto";
 function applyTheme(){ const r=document.documentElement; if(theme==="auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme",theme);
   const lbl={auto:"Tema do sistema",dark:"Tema escuro",light:"Tema claro"}[theme];
   $("#themeBtn").innerHTML=svg({auto:"auto",dark:"moon",light:"sunT"}[theme]); $("#themeBtn").title=lbl+" (clique para trocar)"; $("#themeBtn").setAttribute("aria-label",lbl); }
