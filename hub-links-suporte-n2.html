@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -348,11 +349,6 @@ dialog[open]{animation:dlg .3s cubic-bezier(.2,.8,.2,1)}
       <span class="logo-txt">Hub N2<small>Sustentação · Suporte</small></span>
     </a>
     <nav class="nav" id="nav"></nav>
-    <button class="cta" id="ctaSearch" type="button">
-      <svg class="ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
-      <span class="cta-long">Buscar link</span>
-      <span class="sr cta-short">Buscar link</span>
-    </button>
     <div class="me">
       <span class="av" style="--c:var(--violet)"><span>LN</span></span>
       <div class="who"><b>Liderança N2</b><span>@suporte.n2</span></div>
@@ -389,10 +385,6 @@ dialog[open]{animation:dlg .3s cubic-bezier(.2,.8,.2,1)}
 
   <!-- SIDE -->
   <aside class="side" aria-label="Busca e time">
-    <div class="search">
-      <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
-        <input id="q" type="search" placeholder="Buscar no Hub" aria-label="Buscar no Hub" autocomplete="off"><kbd>/</kbd></label>
-    </div>
     <section class="box" aria-label="Todos os links">
       <h2>Todos os links</h2>
       <div id="allLinks"></div>
@@ -411,7 +403,6 @@ dialog[open]{animation:dlg .3s cubic-bezier(.2,.8,.2,1)}
     <kbd>o</kbd><span>Abrir o atalho selecionado</span>
     <kbd>f</kbd><span>Fixar ou desafixar</span>
     <kbd>c</kbd><span>Copiar o link</span>
-    <kbd>/</kbd><span>Buscar</span>
     <kbd>1–4</kbd><span>Trocar de aba</span>
     <kbd>?</kbd><span>Mostrar esta lista</span>
   </div></div>
@@ -541,7 +532,7 @@ function renderNav(){
   $("#nav").innerHTML = NAV.map(([k,l,ic])=>`<button type="button" data-tab="${k}" class="${tab===k?"on":""}" aria-current="${tab===k?"page":"false"}" title="${l}">${svg(ic)}<span class="lbl">${l}</span>${k==="fixados"&&pins.length?`<span class="count tab-num">${pins.length}</span>`:""}</button>`).join("")
     + `<a href="${FERIAS_URL}" target="_blank" rel="noopener noreferrer" title="Painel de Férias">${svg("sun")}<span class="lbl">Férias</span></a>`;
   $("#tabbar").innerHTML = NAV.map(([k,l,ic])=>`<button type="button" data-tab="${k}" class="${tab===k?"on":""}" aria-label="${l}">${svg(ic)}${k==="fixados"&&pins.length?`<span class="count tab-num">${pins.length}</span>`:""}</button>`).join("")
-    + `<button type="button" data-searchbtn aria-label="Buscar link">${svg("search")}</button>`;
+;
 }
 function setTab(k, push=true){
   tab=k;
@@ -662,12 +653,8 @@ $("#themeBtn").addEventListener("click",()=>{ theme = theme==="dark" ? "light" :
 /* ================= EVENTOS ================= */
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab]"); if(t && !t.closest("#posts")){ setTab(t.dataset.tab); window.scrollTo({top:0,behavior:"smooth"}); }
-  if(e.target.closest("[data-searchbtn]")) focusSearch();
 });
-$("#q").addEventListener("input",e=>{ query=e.target.value.trim(); renderPosts(false); });
 $("#resetBtn").addEventListener("click",()=>{ pins=[]; try{localStorage.removeItem(K.pins)}catch(e){} renderNav(); renderPosts(false); toast("Fixados apagados"); });
-function focusSearch(){ const q=$("#q"); if(q.offsetParent){ q.focus(); return; } const v=prompt("Buscar link"); if(v!==null){ q.value=v; query=v.trim(); if(tab!=="inicio") setTab("inicio"); else renderPosts(false); } }
-$("#ctaSearch").addEventListener("click",focusSearch);
 addEventListener("resize",moveInd);
 addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(NAV.some(n=>n[0]===h) && h!==tab) setTab(h,false); });
 
@@ -680,7 +667,6 @@ document.addEventListener("keydown",e=>{
   else if((k==="o"||k==="Enter") && cur){ e.preventDefault(); openLink(cur.dataset.id); }
   else if(k==="f" && cur){ togglePin(cur.dataset.id, cur.querySelector('[data-act="pin"]')); }
   else if(k==="c" && cur){ copyLink(cur.dataset.id); }
-  else if(k==="/"){ e.preventDefault(); focusSearch(); }
   else if(k==="?"){ $("#keys").showModal(); }
   else if(["1","2","3","4"].includes(k)){ setTab(NAV[+k-1][0]); }
 });
@@ -696,3 +682,5 @@ if(document.fonts) document.fonts.ready.then(moveInd);
 </script>
 </body>
 </html>
+
+</body></html>
