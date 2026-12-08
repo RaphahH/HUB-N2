@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Métricas N2 - Painel Espelhado</title>
+<meta name="claude:search" content="Hub de navegação do Dashboard N2 do Suporte, com botões que abrem os painéis de primeiro contato, simulações e entregas, burndown semanal e números mensais. O primeiro botão abre uma visão com encaminhamentos dentro de 50% do SLA por trimestre, perdas de SLA e pedidos de prorrogação por mês. Visual azul-marinho com ilustração de circuito, como um menu de relatório do Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel operacional, direto, sem enfeite.
+   IDEA: o próprio hub do Power BI — moldura azul-marinho, cartão branco, relógio laranja.
+   PICTURE: placa de circuito desenhada em SVG, ciano sobre azul profundo.
+   COLOUR and TYPE: navy #0b4582 domina, ciano #33d2f0 de apoio, laranja #ff8a00 de destaque; Inter Tight + Inter.
+   LAYOUT: menu de botões à esquerda, ilustração à direita; vira coluna no celular. */
+:root{color-scheme:light dark;--frame:light-dark(#0b4582,#061a33);--card:light-dark(#f7f9fc,#0d2442);--btn:#0b4582;--btn-h:#0e5aa8;--ink:light-dark(#0f1e33,#e6eef8);--mute:light-dark(#5a6b82,#9fb3cc);--line:light-dark(#d9e2ee,#1f3c63);--cy:#33d2f0;--or:#ff8a00;--ok:#1fa34a;--warn:#f0b400;--bad:#e5372c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(12px,2.4vw,28px) clamp(10px,3vw,40px)}
+.card{background:var(--card);border-radius:6px;padding:clamp(14px,2vw,24px);box-shadow:0 10px 40px #0004}
+.scroll{overflow-x:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;margin-bottom:14px;flex-wrap:wrap}
+.top h1{font-size:clamp(22px,3vw,30px);font-weight:700}
+.top small{color:#bcd3ee;font-size:14px}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,20px)}
+.menu{display:flex;flex-direction:column;gap:clamp(10px,1.3vw,16px)}
+.clock{background:var(--btn);border-radius:16px;padding:clamp(20px,3.2vw,40px) 16px;text-align:center;color:#fff;box-shadow:inset 0 -3px 0 #0003}
+.clock b{display:block;font:800 clamp(26px,3.6vw,40px)/1.05 "Inter Tight",sans-serif;color:var(--or);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.clock span{display:block;font-size:13px;color:#bcd3ee;margin-top:8px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--btn);color:#fff;text-decoration:none;font:500 clamp(17px,1.7vw,20px)/1.2 Inter,sans-serif;border:0;cursor:pointer;width:100%;transition:background .15s,transform .15s;position:relative}
+.go:hover{background:var(--btn-h);transform:translateY(-1px)}
+.go svg{width:16px;height:16px;flex:none;opacity:.7}
+.go .tag{position:absolute;right:16px;font-size:12px;font-weight:600;color:var(--cy);opacity:.9}
+.art{border-radius:16px;overflow:hidden;background:#04121f;min-height:340px;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .bob{animation:bob 3.2s ease-in-out infinite alternate}
+.art .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.art .ant{animation:pulse 1.4s ease-in-out infinite alternate}
+.art .flick{animation:flick 7s linear infinite}
+.art .flow{stroke-dasharray:14 220;animation:flow 6s linear infinite}
+.gears .spin{animation:spin 14s linear infinite}.gears .spin.rev{animation-duration:9s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{to{transform:translateY(-8px)}}
+@keyframes blink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+@keyframes flick{0%,17%,21%,24%,58%,62%,100%{opacity:1}19%,23%,60%{opacity:.3}}
+@keyframes flow{to{stroke-dashoffset:-468}}
+.art svg.gears{inset:auto 16px 16px auto;width:clamp(110px,28%,170px);height:auto;aspect-ratio:180/170}
+@media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}.art{min-height:220px;order:-1}.go .tag{display:none}}
+</style>
+<header class="top">
+  <h1>Métricas N2 - Painel Espelhado</h1>
+  <small>Suporte N2 · Licenciadas</small>
+</header>
+
+<main class="card" id="view-home">
+  <div class="hub">
+    <nav class="menu" aria-label="Painéis">
+      <div class="clock"><b id="upd">01/12/2026 10:16:24</b><span>Última atualização dos dados</span></div>
+      <button class="go" type="button" data-open="sla">50%, Prorrogações e SLA <span class="tag">neste hub</span></button>
+      <a class="go" href="https://raphahh.github.io/PrimeiroContatoChamados/e7182631e962ed4a7906ec1295039ed1.html" target="_blank" rel="noopener">1º Contato Média <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+      <a class="go" href="https://raphahh.github.io/Simula-es_E_Entregas/dashboard-chamados-simulacoes.html" target="_blank" rel="noopener">Simulações e Entregas <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+      <a class="go" href="https://raphahh.github.io/Burndown-n2/BurnDownSemanal.html" target="_blank" rel="noopener">BurnDown Semanal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+      <a class="go" href="https://raphahh.github.io/Report-N2-Mensal/metricas-suporte-n2.html" target="_blank" rel="noopener">Números N2 Mensal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+    </nav>
+    <div class="art" aria-hidden="true"><svg id="circuit" viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice"></svg><svg id="gears" class="gears" viewBox="0 0 180 170"></svg></div>
+  </div>
+</main>
+
+<style>
+#view-sla{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--btn);color:#fff;border:0;font:600 15px Inter,sans-serif;cursor:pointer}
+.back:hover{background:var(--btn-h)}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.shead h2{font-size:clamp(22px,2.6vw,30px)}
+.shead .stamp{color:var(--or);font:700 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(26px,3vw,36px)/1.05 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px}
+.panel+.panel{margin-top:16px}
+.panel h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.panel h3 em{font-style:normal;color:var(--mute);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;gap:10px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ok);flex:1;max-width:100%}
+.bar .t{background:var(--line);flex:1;border-radius:5px;overflow:hidden}
+.ico{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.chk{color:var(--ok);font-weight:800;margin-right:5px}
+.tri{width:0;height:0;border-radius:0;background:none;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--warn)}
+.yr td{background:color-mix(in srgb,var(--btn) 8%,transparent);font-weight:600;font-size:13px;color:var(--mute)}
+.chart{height:150px;display:flex;align-items:flex-end;gap:3px;margin:6px 0 14px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;border-radius:3px 3px 0 0;position:relative}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.snap{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="card" id="view-sla" aria-labelledby="sla-t">
+  <div class="shead">
+    <button class="back" type="button" data-open="home">← Voltar ao hub</button>
+    <h2 id="sla-t">50%, Prorrogações e SLA</h2>
+    <span class="stamp">01/12/2026 10:16:24</span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div>
+      <section class="panel">
+        <h3>Encaminhamentos para Engenharia dentro dos 50% <em>· por quarter</em></h3>
+        <div class="scroll"><table><thead><tr><th>Quarter</th><th>Até 50% da SLA consumida</th></tr></thead><tbody id="t50"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <h3>Perda de SLA no N2 <em>· por quarter</em></h3>
+        <div class="scroll"><table><thead><tr><th>Quarter</th><th>Perda de SLA</th><th>SCCD</th><th>Motivo</th></tr></thead><tbody id="tperda"></tbody></table></div>
+      </section>
+    </div>
+    <section class="panel">
+      <h3>Pedidos de Prorrogação <em>· por mês</em></h3>
+      <div class="chart" id="chart" role="img" aria-label="Pedidos de prorrogação por mês, jan/2024 a nov/2026"></div>
+      <div class="legend"><span><i class="ico ok"></i>baixo</span><span><i class="ico tri"></i>atenção</span><span><i class="ico bad"></i>alto</span></div>
+      <div class="scroll"><table><thead><tr><th>Mês</th><th class="n">Qtd</th></tr></thead><tbody id="tpro"></tbody></table></div>
+    </section>
+  </div>
+  <p class="snap">Retrato da página "50% | SLAs | Ped.Prorrogação" do Power BI na atualização de 01/12/2026 10:16:24. Os indicadores (círculo, triângulo, check) seguem a formatação condicional do relatório.</p>
+</main>
+</div>
+
+<script>
+{
+const q50=[["4º / 2026",98.70],["3º / 2026",95.83],["2º / 2026",98.00],["1º / 2026",97.50],["4º / 2025",96.22],["3º / 2025",94.20],["2º / 2025",97.30],["1º / 2025",95.10]];
+const perda=[["4º (2026)","NÃO","-","-",0],["3º (2026)","NÃO","-","-",0],["2º (2026)","NÃO","-","-",0],["1º (2026)","SIM – 3ª Perda","1718028","Atrasou N3",3],["1º (2026)","SIM – 2ª Perda","1719283","Falha SCCD",2],["1º (2026)","SIM – 1ª Perda","1717983","Atrasou N3",1],["4º (2025)","NÃO","-","-",0],["3º (2025)","SIM – 1ª Perda","-","-",1],["2º (2025)","NÃO","-","-",0]];
+// [mês, qtd, ano, indicador] g=círculo verde, c=check verde, y=triângulo amarelo, r=círculo vermelho
+const pro=[["Novembro",8,2026,"y"],["Outubro",2,2026,"g"],["Setembro",10,2026,"y"],["Agosto",14,2026,"r"],["Julho",7,2026,"c"],["Junho",6,2026,"c"],["Maio",1,2026,"g"],["Abril",3,2026,"g"],["Março",2,2026,"g"],["Fevereiro",2,2026,"g"],["Janeiro",4,2026,"g"],
+["Dezembro",3,2025,"g"],["Novembro",6,2025,"c"],["Outubro",2,2025,"g"],["Setembro",7,2025,"c"],["Agosto",6,2025,"c"],["Julho",7,2025,"c"],
+["Dezembro",1,2024,"g"],["Novembro",12,2024,"r"],["Outubro",10,2024,"y"],["Setembro",12,2024,"r"],["Agosto",17,2024,"r"],["Julho",8,2024,"y"],["Junho",14,2024,"r"],["Maio",32,2024,"r"],["Abril",17,2024,"r"],["Março",25,2024,"r"],["Fevereiro",20,2024,"r"],["Janeiro",12,2024,"r"]];
+const ico=k=>k==="c"?'<span class="chk">✓</span>':k==="y"?'<i class="ico tri"></i>':`<i class="ico ${k==="r"?"bad":"ok"}"></i>`;
+const col=k=>k==="r"?"var(--bad)":k==="y"?"var(--warn)":"var(--ok)";
+const fmt=n=>n.toFixed(2).replace(".",",")+"%";
+const $=id=>document.getElementById(id);
+
+$("t50").innerHTML=q50.map(([q,v])=>`<tr><td>${q}</td><td><div class="bar"><span class="t"><i style="width:${v}%"></i></span><b style="font-variant-numeric:tabular-nums">${fmt(v)}</b></div></td></tr>`).join("");
+$("tperda").innerHTML=perda.map(([q,p,s,m,lv])=>`<tr><td>${q}</td><td>${lv?`<i class="ico ${lv>1?"bad":"warn"}"></i>`:'<i class="ico ok"></i>'}${p}</td><td>${s}</td><td>${m}</td></tr>`).join("");
+let last=null;
+$("tpro").innerHTML=pro.map(([m,n,a,k])=>{const h=a!==last?`<tr class="yr"><td colspan="2">${a} · total ${pro.filter(r=>r[2]===a).reduce((s,r)=>s+r[1],0)}</td></tr>`:"";last=a;return h+`<tr><td>${ico(k)}${m}</td><td class="n">${n}</td></tr>`}).join("");
+const max=Math.max(...pro.map(r=>r[1]));
+$("chart").innerHTML=pro.slice().reverse().map(([m,n,a,k])=>`<div title="${m}/${a}: ${n}" style="height:${n/max*100}%;background:${col(k)}"></div>`).join("");
+
+const avg26=q50.filter(r=>r[0].includes("2026")).reduce((s,r)=>s+r[1],0)/4;
+const p26=pro.filter(r=>r[2]===2026).reduce((s,r)=>s+r[1],0), p24=pro.filter(r=>r[2]===2024).reduce((s,r)=>s+r[1],0);
+const loss26=perda.filter(r=>r[0].includes("2026")&&r[4]).length;
+$("kpis").innerHTML=[[fmt(q50[0][1]),"dentro dos 50% no 4º quarter de 2026 (média do ano: "+fmt(avg26)+")"],[String(p26),"prorrogações em 2026 até novembro (2024: "+p24+")"],[String(loss26),"perdas de SLA em 2026, todas no 1º quarter"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+
+// navegação por hash (#sla)
+const show=v=>{$("view-home").style.display=v==="sla"?"none":"";$("view-sla").style.display=v==="sla"?"block":"none";scrollTo(0,0)};
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.open;if(v==="sla")location.hash="sla";else history.replaceState(null,"",location.pathname+location.search);show(v)}));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+// ilustração de circuito
+const s=$("circuit");let g='<defs><radialGradient id="glow" cx="62%" cy="38%" r="60%"><stop offset="0" stop-color="#0e6fa8" stop-opacity=".55"/><stop offset="1" stop-color="#04121f" stop-opacity="0"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter><filter id="neon" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="neonO" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feFlood flood-color="#ff8a00"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="600" height="680" fill="#04121f"/><rect width="600" height="680" fill="url(#glow)"/>';
+let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+let paths="",pads="";
+for(let i=0;i<46;i++){let x=Math.round(r()*30)*20,y=Math.round(r()*34)*20,d=`M${x} ${y}`;for(let j=0;j<4;j++){if(j%2===0)x+=(r()>.5?1:-1)*Math.round(2+r()*7)*20;else y+=(r()>.5?1:-1)*Math.round(2+r()*7)*20;d+=` L${x} ${y}`}paths+=`<path d="${d}"/>`;pads+=`<circle cx="${x}" cy="${y}" r="5"/>`}
+g+=`<g fill="none" stroke="#33d2f0" stroke-width="2.2" opacity=".35" filter="url(#bl)">${paths}</g><g fill="none" stroke="#33d2f0" stroke-width="2" stroke-linecap="square" opacity=".85">${paths}</g><g class="flow" fill="none" stroke="#c8f6ff" stroke-width="3" stroke-linecap="round" filter="url(#bl)">${paths}</g><g fill="#04121f" stroke="#7fe6fa" stroke-width="2">${pads}</g>`;
+g+='<radialGradient id="halo"><stop offset=".55" stop-color="#04121f" stop-opacity=".92"/><stop offset="1" stop-color="#04121f" stop-opacity="0"/></radialGradient><circle cx="300" cy="340" r="215" fill="url(#halo)"/>';
+g+='<g transform="translate(300 340)"><g class="bob">'
+ +'<line x1="0" y1="-150" x2="0" y2="-120" stroke="#33d2f0" stroke-width="4" filter="url(#neon)"/><circle class="ant" cx="0" cy="-160" r="10" fill="#ff8a00" filter="url(#neon)"/>'
+ +'<rect x="-116" y="-72" width="16" height="44" rx="6" fill="#0a2c4a" stroke="#33d2f0" stroke-width="3"/><rect x="100" y="-72" width="16" height="44" rx="6" fill="#0a2c4a" stroke="#33d2f0" stroke-width="3"/>'
+ +'<rect x="-100" y="-120" width="200" height="150" rx="42" fill="#0a2c4a" stroke="#33d2f0" stroke-width="4" filter="url(#neon)"/>'
+ +'<rect x="-76" y="-90" width="152" height="64" rx="24" fill="#04121f" stroke="#7fe6fa" stroke-width="2.5"/>'
+ +'<rect class="eye" x="-52" y="-72" width="28" height="28" rx="8" fill="#33d2f0" filter="url(#neon)"/><rect class="eye" x="24" y="-72" width="28" height="28" rx="8" fill="#33d2f0" filter="url(#neon)"/>'
+ +'<path d="M-24 2 Q0 16 24 2" fill="none" stroke="#7fe6fa" stroke-width="4" stroke-linecap="round"/>'
+ +'<line x1="-54" y1="30" x2="-54" y2="62" stroke="#7fe6fa" stroke-width="3"/><line x1="54" y1="30" x2="54" y2="62" stroke="#7fe6fa" stroke-width="3"/>'
+ +'</g><g class="sign"><rect x="-100" y="62" width="200" height="104" rx="22" fill="#140b02" fill-opacity=".85" stroke="#ff8a00" stroke-width="3" filter="url(#neon)"/>'
+ +'<text class="flick" x="0" y="138" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="74" fill="#fff3e0" stroke="#ff8a00" stroke-width="3" paint-order="stroke" filter="url(#neonO)">N2</text></g></g>';
+const gear=(cx,cy,R,t)=>{let d="";for(let i=0;i<t*2;i++){const a=i*Math.PI/t,rr=i%2?R:R*1.18;d+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#8a97a6" stroke="#c9d3de" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${R*.45}" fill="#04121f" stroke="#c9d3de" stroke-width="2"/>`};
+s.innerHTML=g;
+const sp=(cx,cy,R,n,dir)=>`<g class="spin${dir}" style="transform-origin:${cx}px ${cy}px">${gear(cx,cy,R,n)}</g>`;
+$("gears").innerHTML=sp(68,100,50,10,"")+sp(138,42,28,8," rev")+sp(150,138,22,8," rev");
+}
+</script>
+</body>
+</html>
