@@ -56,6 +56,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:
 @keyframes flick{0%,17%,21%,24%,58%,62%,100%{opacity:1}19%,23%,60%{opacity:.3}}
 @keyframes flow{to{stroke-dashoffset:-468}}
 .art svg.gears{inset:auto 16px 16px auto;width:clamp(110px,28%,170px);height:auto;aspect-ratio:180/170}
+@media(min-width:761px){
+body.home .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-block:clamp(8px,2vh,24px)}
+body.home .top{margin-bottom:clamp(6px,1.4vh,14px)}
+body.home .top h1{font-size:clamp(18px,min(3vw,4.2vh),30px)}
+body.home #view-home{flex:1;min-height:0;display:flex;padding:clamp(10px,2vh,24px)}
+body.home .hub{flex:1;min-height:0}
+body.home .menu{min-height:0;gap:clamp(6px,1.5vh,16px)}
+body.home .clock{flex:1.7;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:1vh 16px}
+body.home .clock b{font-size:clamp(20px,min(3.6vw,6.5vh),44px)}
+body.home .clock span{margin-top:.6vh}
+body.home .go{flex:1;min-height:36px;padding-block:0;font-size:clamp(14px,min(1.7vw,2.7vh),20px)}
+body.home .art{min-height:0;height:100%}
+}
 @media(max-width:760px){.hub{grid-template-columns:minmax(0,1fr)}.art{min-height:220px;order:-1}.go .tag{display:none}}
 </style>
 <header class="top">
@@ -167,7 +180,7 @@ const loss26=perda.filter(r=>r[0].includes("2026")&&r[4]).length;
 $("kpis").innerHTML=[[fmt(q50[0][1]),"dentro dos 50% no 4º quarter de 2026 (média do ano: "+fmt(avg26)+")"],[String(p26),"prorrogações em 2026 até novembro (2024: "+p24+")"],[String(loss26),"perdas de SLA em 2026, todas no 1º quarter"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
 
 // navegação por hash (#sla)
-const show=v=>{$("view-home").style.display=v==="sla"?"none":"";$("view-sla").style.display=v==="sla"?"block":"none";scrollTo(0,0)};
+const show=v=>{document.body.classList.toggle("home",v!=="sla");$("view-home").style.display=v==="sla"?"none":"";$("view-sla").style.display=v==="sla"?"block":"none";scrollTo(0,0)};
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.open;if(v==="sla")location.hash="sla";else history.replaceState(null,"",location.pathname+location.search);show(v)}));
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
