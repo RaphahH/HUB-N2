@@ -79,7 +79,7 @@ body.home .art{min-height:0;height:100%}
 <main class="card" id="view-home">
   <div class="hub">
     <nav class="menu" aria-label="Painéis">
-      <div class="clock"><b id="upd">01/12/2026 10:16:24</b><span>Última atualização dos dados</span></div>
+      <div class="clock"><b id="upd">08/12/2026 15:00:01</b><span>Última atualização dos dados</span></div>
       <button class="go" type="button" data-open="sla">50%, Prorrogações e SLA <span class="tag">neste hub</span></button>
       <a class="go" href="https://raphahh.github.io/PrimeiroContatoChamados/e7182631e962ed4a7906ec1295039ed1.html" target="_blank" rel="noopener">1º Contato Média <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
       <a class="go" href="https://raphahh.github.io/Simula-es_E_Entregas/dashboard-chamados-simulacoes.html" target="_blank" rel="noopener">Simulações e Entregas <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
@@ -129,7 +129,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="shead">
     <button class="back" type="button" data-open="home">← Voltar ao hub</button>
     <h2 id="sla-t">50%, Prorrogações e SLA</h2>
-    <span class="stamp">01/12/2026 10:16:24</span>
+    <span class="stamp">08/12/2026 15:00:01</span>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
@@ -150,16 +150,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       <div class="scroll"><table><thead><tr><th>Mês</th><th class="n">Qtd</th></tr></thead><tbody id="tpro"></tbody></table></div>
     </section>
   </div>
-  <p class="snap">Retrato da página "50% | SLAs | Ped.Prorrogação" do Power BI na atualização de 01/12/2026 10:16:24. Os indicadores (círculo, triângulo, check) seguem a formatação condicional do relatório.</p>
+  <p class="snap">Retrato da página "50% | SLAs | Ped.Prorrogação" do Power BI na atualização de 08/12/2026 15:00:01. Os indicadores (círculo, triângulo, check) seguem a formatação condicional do relatório.</p>
 </main>
 </div>
 
 <script>
 {
-const q50=[["4º / 2026",98.70],["3º / 2026",95.83],["2º / 2026",98.00],["1º / 2026",97.50],["4º / 2025",96.22],["3º / 2025",94.20],["2º / 2025",97.30],["1º / 2025",95.10]];
+const q50=[["4º / 2026",98.78],["3º / 2026",95.83],["2º / 2026",98.00],["1º / 2026",97.50],["4º / 2025",96.22],["3º / 2025",94.20],["2º / 2025",97.30],["1º / 2025",95.10]];
 const perda=[["4º (2026)","NÃO","-","-",0],["3º (2026)","NÃO","-","-",0],["2º (2026)","NÃO","-","-",0],["1º (2026)","SIM – 3ª Perda","1718028","Atrasou N3",3],["1º (2026)","SIM – 2ª Perda","1719283","Falha SCCD",2],["1º (2026)","SIM – 1ª Perda","1717983","Atrasou N3",1],["4º (2025)","NÃO","-","-",0],["3º (2025)","SIM – 1ª Perda","-","-",1],["2º (2025)","NÃO","-","-",0]];
 // [mês, qtd, ano, indicador] g=círculo verde, c=check verde, y=triângulo amarelo, r=círculo vermelho
-const pro=[["Novembro",8,2026,"y"],["Outubro",2,2026,"g"],["Setembro",10,2026,"y"],["Agosto",14,2026,"r"],["Julho",7,2026,"c"],["Junho",6,2026,"c"],["Maio",1,2026,"g"],["Abril",3,2026,"g"],["Março",2,2026,"g"],["Fevereiro",2,2026,"g"],["Janeiro",4,2026,"g"],
+const pro=[["Dezembro",0,2026,"g"],["Novembro",8,2026,"y"],["Outubro",2,2026,"g"],["Setembro",10,2026,"y"],["Agosto",14,2026,"r"],["Julho",7,2026,"c"],["Junho",6,2026,"c"],["Maio",1,2026,"g"],["Abril",3,2026,"g"],["Março",2,2026,"g"],["Fevereiro",2,2026,"g"],["Janeiro",4,2026,"g"],
 ["Dezembro",3,2025,"g"],["Novembro",6,2025,"c"],["Outubro",2,2025,"g"],["Setembro",7,2025,"c"],["Agosto",6,2025,"c"],["Julho",7,2025,"c"],
 ["Dezembro",1,2024,"g"],["Novembro",12,2024,"r"],["Outubro",10,2024,"y"],["Setembro",12,2024,"r"],["Agosto",17,2024,"r"],["Julho",8,2024,"y"],["Junho",14,2024,"r"],["Maio",32,2024,"r"],["Abril",17,2024,"r"],["Março",25,2024,"r"],["Fevereiro",20,2024,"r"],["Janeiro",12,2024,"r"]];
 const ico=k=>k==="c"?'<span class="chk">✓</span>':k==="y"?'<i class="ico tri"></i>':`<i class="ico ${k==="r"?"bad":"ok"}"></i>`;
@@ -177,7 +177,7 @@ $("chart").innerHTML=pro.slice().reverse().map(([m,n,a,k])=>`<div title="${m}/${
 const avg26=q50.filter(r=>r[0].includes("2026")).reduce((s,r)=>s+r[1],0)/4;
 const p26=pro.filter(r=>r[2]===2026).reduce((s,r)=>s+r[1],0), p24=pro.filter(r=>r[2]===2024).reduce((s,r)=>s+r[1],0);
 const loss26=perda.filter(r=>r[0].includes("2026")&&r[4]).length;
-$("kpis").innerHTML=[[fmt(q50[0][1]),"dentro dos 50% no 4º quarter de 2026 (média do ano: "+fmt(avg26)+")"],[String(p26),"prorrogações em 2026 até novembro (2024: "+p24+")"],[String(loss26),"perdas de SLA em 2026, todas no 1º quarter"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+$("kpis").innerHTML=[[fmt(q50[0][1]),"dentro dos 50% no 4º quarter de 2026 (média do ano: "+fmt(avg26)+")"],[String(p26),"prorrogações em 2026 até dezembro (2024: "+p24+")"],[String(loss26),"perdas de SLA em 2026, todas no 1º quarter"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
 
 // navegação por hash (#sla)
 const show=v=>{document.body.classList.toggle("home",v!=="sla");$("view-home").style.display=v==="sla"?"none":"";$("view-sla").style.display=v==="sla"?"block":"none";scrollTo(0,0)};
